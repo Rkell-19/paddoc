@@ -1,0 +1,49 @@
+{
+  "name": "paddock-launcher",
+  "version": "0.1.0",
+  "description": "Mod launcher for F1 Manager 2024",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "prebuild": "node scripts/prebuild.js",
+    "build": "electron-builder --win nsis portable --x64"
+  },
+  "author": "Paddock",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "7zip-bin": "^5.2.0",
+    "adm-zip": "^0.6.1",
+    "electron-updater": "^6.8.11",
+    "node-unrar-js": "^2.0.2"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "playwright": "^1.65.2"
+  },
+  "productName": "Paddock",
+  "build": {
+    "appId": "local.paddock.launcher",
+    "files": [
+      "src/**",
+      "build/icon.png"
+    ],
+    "asarUnpack": [
+      "node_modules/7zip-bin/**"
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "signAndEditExecutable": true
+    },
+    "portable": {
+      "artifactName": "Paddock-Portable.exe"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "Paddock-Setup-${version}.exe",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

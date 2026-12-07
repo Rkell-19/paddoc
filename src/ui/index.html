@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<title>Paddock</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <div class="brand">PADDOCK<small>F1 Manager 24</small></div>
+  <button data-page="home">Home</button>
+  <button data-page="mods">Mods</button>
+  <button data-page="profiles">Profiles</button>
+  <button data-page="logs">Logs</button>
+  <button data-page="settings">Settings</button>
+  <div class="spacer"></div>
+  <label class="side">Profile<select id="profile"></select></label>
+</nav>
+<main id="page"></main>
+<div id="toast" role="alert" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

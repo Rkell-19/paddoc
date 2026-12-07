@@ -1,0 +1,21 @@
+name: Release
+# Push a tag like v0.2.0 and GitHub builds the Windows installer and publishes it.
+# Paddock checks the latest release at startup and offers the update.
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install
+      - run: npm test
+      - run: node scripts/prebuild.js
+      - run: npx electron-builder --win nsis portable --x64 --publish always -c.publish.provider=github
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
