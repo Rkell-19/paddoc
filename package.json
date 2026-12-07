@@ -1,6 +1,6 @@
 {
   "name": "paddock-launcher",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Mod launcher for F1 Manager 2024",
   "main": "src/main.js",
   "scripts": {
@@ -44,6 +44,12 @@
       "perMachine": false,
       "artifactName": "Paddock-Setup-${version}.exe",
       "deleteAppDataOnUninstall": false
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "Rkell-19",
+      "repo": "paddoc",
+      "releaseType": "release"
     }
   }
 }
